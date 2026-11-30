@@ -66,6 +66,7 @@ exclude = [
 "~/.gitconfig" = { mode = "template" }
 "~/.config/fish/config.fish" = { mode = "template" }
 "~/.config/ghostty/config" = { mode = "template" }
+"~/.config/tinycast/settings.json" = { variants = [{ os = "macos" }] }
 "~/.config/1Password/ssh/agent.toml" = { mode = "template", permissions = "0600", variants = [
   { os = "windows", target = "~/AppData/Local/1Password/config/ssh/agent.toml" },
   { default = true },
