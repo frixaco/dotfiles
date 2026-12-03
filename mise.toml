@@ -82,6 +82,11 @@ exclude = [
 "~/.pi/agent/mcp.json" = {}
 "~/.omp/agent/mcp.json" = { source = ".pi/agent/mcp.json" }
 
+# Skills live in ~/.agents/skills (read by Amp, Codex, OpenCode, PI, OMP);
+# Claude Code only reads ~/.claude/skills.
+"~/.agents/skills/socratic-tutor/SKILL.md" = {}
+"~/.claude/skills/socratic-tutor/SKILL.md" = { source = ".agents/skills/socratic-tutor/SKILL.md" }
+
 # Apps rewrite these files; mise owns only the keys in the repo copy.
 [dotfiles]
 "~/.claude.json/mcp" = { merge = true }  # user-scope MCP servers only
