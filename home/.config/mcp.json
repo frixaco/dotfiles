@@ -9,6 +9,12 @@
         "--browserUrl",
         "http://127.0.0.1:9222"
       ]
+    },
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ]
     }
   }
 }

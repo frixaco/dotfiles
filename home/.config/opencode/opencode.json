@@ -13,6 +13,14 @@
           "http://127.0.0.1:9222"
         ],
         "disabled": false
+      },
+      "blender": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-for-blender"
+        ],
+        "disabled": false
       }
     }
   }

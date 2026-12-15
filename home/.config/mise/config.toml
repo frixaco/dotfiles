@@ -58,6 +58,7 @@ taplo = 'latest'
 "npm:oxfmt" = 'latest'
 "npm:prettier" = 'latest'
 aube = { version = "latest", workflow = ["release-plz.yml@refs/heads/main", "release.yml@refs/heads/main"] }
+# Its postinstall links the native binary; without it every call goes through Node.
 "npm:agent-desktop" = { version = "latest", allow_builds = ["agent-desktop"] }
 
 # Standalone installers; each one installs or upgrades in place.
@@ -181,6 +182,8 @@ history.sync = "manual"
 "~/.codex/config.toml" = { mode = "track-local" }
 "~/.pi/agent/settings.json" = { mode = "track-local" }
 "~/.claude/settings.json" = { mode = "track-local" }
+"~/.gemini/config/config.json" = { mode = "track-local" }
+"~/.gemini/antigravity-cli/settings.json" = { mode = "track-local" }
 
 [bootstrap.services.mise-history]
 builtin = "history-watch"

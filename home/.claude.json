@@ -11,6 +11,14 @@
         "http://127.0.0.1:9222"
       ],
       "env": {}
+    },
+    "blender": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ],
+      "env": {}
     }
   }
 }
