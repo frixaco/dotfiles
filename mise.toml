@@ -72,7 +72,7 @@ exclude = [
   { default = true },
 ] }
 
-# One AGENTS.md and one MCP config shared by every agent.
+# One AGENTS.md shared by every agent.
 "~/.codex/AGENTS.md" = { source = ".config/AGENTS.md" }
 "~/.claude/CLAUDE.md" = { source = ".config/AGENTS.md" }
 "~/.config/opencode/AGENTS.md" = { source = ".config/AGENTS.md" }
@@ -80,9 +80,6 @@ exclude = [
 "~/.pi/agent/AGENTS.md" = { source = ".config/AGENTS.md" }
 "~/.omp/agent/AGENTS.md" = { source = ".config/AGENTS.md" }
 "~/.gemini/AGENTS.md" = { source = ".config/AGENTS.md" }
-"~/.pi/agent/mcp.json" = { source = ".config/mcp.json" }
-"~/.omp/agent/mcp.json" = { source = ".config/mcp.json" }
-"~/.gemini/config/mcp_config.json" = { source = ".config/mcp.json" }
 
 # Skills live in ~/.agents/skills (read by Amp, Codex, OpenCode, PI, OMP, Antigravity);
 # Claude Code only reads ~/.claude/skills.
