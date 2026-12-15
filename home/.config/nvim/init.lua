@@ -9,11 +9,6 @@ vim.g.have_nerd_font = true
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- WSL clipboard provider should be registered early
-pcall(function()
-  require('wsl').setup()
-end)
-
 --------------------------------------------------------------------------------
 -- PLUGINS (vim.pack.add)
 --------------------------------------------------------------------------------
@@ -124,9 +119,8 @@ end, { desc = 'Download/build fff.nvim binary' })
 
 vim.o.clipboard = 'unnamedplus'
 vim.o.termguicolors = true
-
-if vim.fn.executable('fish') == 1 then
-  vim.o.shell = 'fish'
+if vim.o.shell:match('fish$') then
+  vim.o.shell = '/bin/sh'
 end
 vim.o.number = true
 vim.o.relativenumber = true
@@ -439,7 +433,7 @@ local function ts_install_missing_in_background()
   end
 
   local lua_cmd = string.format(
-    "local ok, install = pcall(require, 'nvim-treesitter.install'); if ok then install.install(vim.json.decode(%q), { summary = true }) end",
+    "local ok, install = pcall(require, 'nvim-treesitter.install'); if ok then install.install(vim.json.decode(%q), { summary = true }):wait(300000) end",
     vim.json.encode(missing)
   )
 

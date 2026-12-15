@@ -20,8 +20,6 @@ if ($IsMacOS) {
         (Join-Path $env:ANDROID_HOME "emulator")
         "/Applications/Obsidian.app/Contents/MacOS"
     )
-} elseif ($IsLinux) {
-    $userPaths += "/usr/local/bin/obsidian"
 }
 
 $pathSeparator = [IO.Path]::PathSeparator
@@ -49,8 +47,8 @@ Set-Alias v nvim
 Set-Alias c Clear-Host
 Set-Alias cc claude
 Set-Alias oc opencode
-Set-Alias cx codex
 
+function cx { codex --yolo @args }
 function cl { claude --dangerously-skip-permissions @args }
 
 function l {
@@ -174,30 +172,6 @@ function y {
     }
 }
 
-if ($IsLinux -and $env:WSL_DISTRO_NAME) {
-    function Copy-ToDesktop {
-        param(
-            [Parameter(Mandatory, Position = 0, ValueFromRemainingArguments)]
-            [string[]]$Path
-        )
-
-        $targetDirectory = "/mnt/c/Users/frixa/Desktop"
-        if (-not (Test-Path -LiteralPath $targetDirectory -PathType Container)) {
-            Write-Error "Desktop directory not found: $targetDirectory"
-            return
-        }
-
-        foreach ($sourcePath in $Path) {
-            if (Test-Path -LiteralPath $sourcePath) {
-                Copy-Item -LiteralPath $sourcePath -Destination $targetDirectory
-                Write-Output "Copied: $sourcePath -> $targetDirectory/"
-            } else {
-                Write-Error "File not found: $sourcePath"
-            }
-        }
-    }
-}
-
 function anitrack {
     bun x @frixaco/anitrack
 }
@@ -224,10 +198,16 @@ if ($hasUsablePrompt) {
     }
 }
 
-if ($hasUsablePrompt) {
-    if (Get-Command mise -ErrorAction SilentlyContinue) {
+# Full activation at the prompt, shims for scripts and editors.
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+    if ($hasUsablePrompt) {
         (& mise activate pwsh) | Out-String | Invoke-Expression
+    } else {
+        (& mise activate pwsh --shims) | Out-String | Invoke-Expression
     }
+}
+
+if ($hasUsablePrompt) {
     if (Get-Command starship -ErrorAction SilentlyContinue) {
         & starship init powershell | Out-String | Invoke-Expression
     }

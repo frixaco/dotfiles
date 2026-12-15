@@ -1,14 +1,14 @@
 {%- if os() == "macos" -%}
 fish_add_path -g /opt/homebrew/bin /opt/homebrew/sbin
 {%- elif os() == "linux" -%}
-/home/linuxbrew/.linuxbrew/bin/brew shellenv | source
+if test -x /home/linuxbrew/.linuxbrew/bin/brew
+    /home/linuxbrew/.linuxbrew/bin/brew shellenv | source
+end
 {%- endif %}
-fish_add_path -g ~/.local/bin ~/.bun/bin ~/.opencode/bin
+fish_add_path -g ~/.local/bin ~/.bun/bin ~/.amp/bin ~/.opencode/bin
 {%- if os() == "macos" %}
 set -gx ANDROID_HOME "$HOME/Library/Android/sdk"
 fish_add_path -g "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/emulator" /Applications/Obsidian.app/Contents/MacOS
-{%- elif os() == "linux" %}
-fish_add_path -g /usr/local/bin/obsidian
 {%- endif %}
 
 # After every fish_add_path: those reorder PATH and would bury mise's tools.
@@ -40,7 +40,7 @@ alias ef="nvim ~/.dotfiles/home/.config/fish/config.fish"
 alias oc="opencode"
 alias se="source .venv/bin/activate.fish"
 alias cx="codex --yolo"
-alias cl="claude --permission-mode bypassPermissions"
+alias cl="claude --dangerously-skip-permissions"
 
 function upall --description 'Update mise, packages, tools, agents, and dotfiles'
     mise -C ~/.dotfiles run up
@@ -49,33 +49,6 @@ end
 function ccd
     cd ~/.dotfiles
 end
-
-{%- if os() == "linux" %}
-{% if env.WSL_DISTRO_NAME is defined %}
-function copy-to-desktop --description 'Copy file(s) to WSL Desktop (/mnt/c/Users/frixa/Desktop)'
-    if test (count $argv) -eq 0
-        echo "Usage: copy-to-desktop <file1> [file2 ...]"
-        return 1
-    end
-    
-    set target_dir "/mnt/c/Users/frixa/Desktop"
-    
-    if not test -d $target_dir
-        echo "Error: Desktop directory not found: $target_dir"
-        return 1
-    end
-    
-    for file in $argv
-        if test -e $file
-            cp $file $target_dir
-            echo "Copied: $file -> $target_dir/"
-        else
-            echo "Error: File not found: $file"
-        end
-    end
-end
-{% endif %}
-{%- endif %}
 
 function envsource
     if not test -f $argv[1]

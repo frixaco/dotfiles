@@ -44,7 +44,6 @@ Homebrew is optional now: mise installs the `brew:` and `brew-cask:` packages in
 - **Shared agent files**: one `AGENTS.md` is linked to Claude, Codex, OpenCode, Amp, PI, OMP, and Antigravity (`agy`). Each agent keeps its own MCP config file. Skills in `home/.agents/skills/` (currently Jane Street's [`socratic-tutor`](https://github.com/janestreet/agent_skills)) deploy to `~/.agents/skills`, which Amp, Codex, OpenCode, PI, OMP, and Antigravity read; each one is also linked into `~/.claude/skills` for Claude Code.
   - TODO: add companion learning skills for `socratic-tutor`, starting with `skill-map` and `learning-ledger` ([ideas](https://ampcode.com/threads/T-01a23c90-7112-76ed-bee9-d090cebc3276)).
 - **Merge edits**: Claude Code, Amp, and Codex rewrite `~/.claude.json`, `~/.config/amp/settings.json`, and `~/.codex/config.toml`. mise owns only the keys in the repo copies (the shared MCP servers, plus Amp's remote threads) and leaves the rest to the app.
-- **Not deployed**: `home/.claude/settings.json` is a reference snapshot; the live file belongs to Claude Code and is only tracked.
 - **Local history**: the global config tracks the app-written settings with `track-local`, so the watcher saves every edit on this machine and never shares it. Inspect with `mise dot --local history` and restore with `mise dot rollback <path>`.
 
 ### Windows notes
@@ -56,7 +55,7 @@ Homebrew is optional now: mise installs the `brew:` and `brew-cask:` packages in
 
 ## AI agents
 
-`mise run ai:install` installs or updates Claude Code, Codex, OpenCode V2, PI, OMP, Amp, and the T3 Code CLI (`t3`) with their standalone installers; `mise run ai:doctor` checks they're on `PATH`. The T3 Code desktop app is the `t3-code` cask in `mise.toml`, macOS only; Linux and Windows get the CLI only. The browser MCP for every agent points at Helium's debugging endpoint, `http://127.0.0.1:9222`: start Helium with `--remote-debugging-port=9222`.
+`mise run ai:install` installs or updates Claude Code, Codex, OpenCode V2, PI, OMP, Amp, Antigravity (`agy`), and the T3 Code CLI (`t3`) with their standalone installers; `mise run ai:doctor` checks they're on `PATH`. The T3 Code desktop app is the `t3-code` cask in `mise.toml`, macOS only; Linux and Windows get the CLI only. The browser MCP for every agent points at Helium's debugging endpoint, `http://127.0.0.1:9222`: start Helium with `--remote-debugging-port=9222`.
 
 Amp model and effort pins are account settings: set them in [Settings → Mode Dial → Tune Modes](https://ampcode.com/docs/the-dial#tune-the-modes).
 

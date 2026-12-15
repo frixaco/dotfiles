@@ -36,7 +36,8 @@ end
 
 local function get_recent_files()
   local oldfiles = vim.v.oldfiles or {}
-  local cwd = vim.uv.cwd()
+  local cwd = vim.fs.normalize(vim.uv.cwd() or '')
+  local prefix = cwd:sub(-1) == '/' and cwd or (cwd .. '/')
   local recent = {}
   local max_files = 5
 
@@ -44,8 +45,9 @@ local function get_recent_files()
     if #recent >= max_files then
       break
     end
-    if vim.startswith(file, cwd) and vim.fn.filereadable(file) == 1 then
-      local rel_path = file:sub(#cwd + 2)
+    local norm = vim.fs.normalize(file)
+    if vim.startswith(norm, prefix) and vim.fn.filereadable(file) == 1 then
+      local rel_path = norm:sub(#prefix + 1)
       if not vim.startswith(rel_path, '.git/') then
         table.insert(recent, rel_path)
       end

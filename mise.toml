@@ -53,7 +53,6 @@ post-dotfiles = "{% if os() == 'windows' %}mise run powershell:profile{% else %}
 [dotfile_groups.home]
 root = "."
 exclude = [
-  "/.claude/settings.json",              # reference snapshot; the live file is tracked
   "/.claude.json",                       # merge source below
   "/.config/amp/settings.json",          # merge sources below
   "/.codex/config.toml",
@@ -83,8 +82,8 @@ exclude = [
 
 # Skills live in ~/.agents/skills (read by Amp, Codex, OpenCode, PI, OMP, Antigravity);
 # Claude Code only reads ~/.claude/skills.
-"~/.agents/skills/socratic-tutor/SKILL.md" = {}
-"~/.claude/skills/socratic-tutor/SKILL.md" = { source = ".agents/skills/socratic-tutor/SKILL.md" }
+"~/.agents/skills" = { mode = "symlink-each" }
+"~/.claude/skills" = { source = ".agents/skills", mode = "symlink-each" }
 
 # Apps rewrite these files; mise owns only the keys in the repo copy.
 [dotfiles]
